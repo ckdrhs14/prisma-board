@@ -14,9 +14,9 @@ export default async function BoardLayout({
   const session = await auth();
 
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-10 border-b bg-white/80 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
+        <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4">
           <Link href="/" className="text-lg font-bold">
             📋 게시판
           </Link>
@@ -58,8 +58,10 @@ export default async function BoardLayout({
           </div>
         </div>
       </header>
-      <div className="mx-auto max-w-6xl px-4 py-6">{children}</div>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+        {children}
+      </main>
       <Toaster />
-    </>
+    </div>
   );
 }

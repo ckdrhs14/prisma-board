@@ -11,8 +11,35 @@ const pick = <T>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)];
 const randInt = (min: number, max: number) =>
   Math.floor(Math.random() * (max - min + 1)) + min;
 
+// 시드 자격증명 — 환경변수가 비어있으면 dev 기본값 사용.
+// 실무에서는 staging/prod 환경에서 .env 또는 시크릿 매니저로 강한 값 주입.
+const SEED_ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL || "admin@example.com";
+const SEED_ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD || "admin1234";
+const SEED_USER_PASSWORD = process.env.SEED_USER_PASSWORD || "user1234";
+
 async function main() {
+  // 프로덕션에서 실수로 전체 데이터 wipe 사고 방지.
+  // 정말로 실행해야 하면 ALLOW_SEED_IN_PROD=true 를 명시적으로 세트.
+  if (
+    process.env.NODE_ENV === "production" &&
+    process.env.ALLOW_SEED_IN_PROD !== "true"
+  ) {
+    throw new Error(
+      "❌ NODE_ENV=production 에서는 시드를 실행할 수 없습니다.\n" +
+        "이 명령은 모든 데이터를 삭제한 뒤 재생성합니다.\n" +
+        "정말 실행해야 하면 ALLOW_SEED_IN_PROD=true 로 덮어쓰세요."
+    );
+  }
+
   console.log("🌱 seeding...");
+  if (
+    SEED_ADMIN_PASSWORD === "admin1234" ||
+    SEED_USER_PASSWORD === "user1234"
+  ) {
+    console.warn(
+      "⚠ 기본 비밀번호 사용 중 — production 에서는 SEED_*_PASSWORD env 로 덮어쓰세요."
+    );
+  }
 
   // 1) 기존 데이터 초기화 (FK 의존 역순)
   await prisma.comment.deleteMany();
@@ -21,12 +48,12 @@ async function main() {
   await prisma.category.deleteMany();
   await prisma.user.deleteMany();
 
-  // 2) Users
+  // 2) Users — 비밀번호는 환경변수에서 (없으면 dev 기본값)
   const admin = await prisma.user.create({
     data: {
-      email: "admin@example.com",
+      email: SEED_ADMIN_EMAIL,
       name: "관리자",
-      password: hash("admin1234"),
+      password: hash(SEED_ADMIN_PASSWORD),
       role: "ADMIN",
     },
   });
@@ -34,14 +61,14 @@ async function main() {
     data: {
       email: "alice@example.com",
       name: "Alice",
-      password: hash("user1234"),
+      password: hash(SEED_USER_PASSWORD),
     },
   });
   const bob = await prisma.user.create({
     data: {
       email: "bob@example.com",
       name: "Bob",
-      password: hash("user1234"),
+      password: hash(SEED_USER_PASSWORD),
     },
   });
   const users = [admin, alice, bob];

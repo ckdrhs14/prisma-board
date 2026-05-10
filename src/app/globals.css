@@ -121,8 +121,13 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html,
   body {
-    @apply bg-background text-foreground;
+    @apply min-h-full;
+  }
+  body {
+    /* zinc-50 톤 — 카드(흰색)와 시각적 분리 */
+    @apply bg-zinc-50 text-foreground;
   }
   html {
     @apply font-sans;

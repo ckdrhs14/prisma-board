@@ -39,10 +39,8 @@ export default async function LoginPage({
     <main className="flex min-h-screen items-center justify-center bg-zinc-50 p-4">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle>관리자 로그인</CardTitle>
-          <CardDescription>
-            시드 계정 — admin@example.com / admin1234
-          </CardDescription>
+          <CardTitle>로그인</CardTitle>
+          <CardDescription>이메일과 비밀번호를 입력하세요.</CardDescription>
         </CardHeader>
         <CardContent>
           <form action={loginAction} className="space-y-4">
@@ -54,7 +52,6 @@ export default async function LoginPage({
                 type="email"
                 required
                 autoComplete="email"
-                defaultValue="admin@example.com"
               />
             </div>
             <div className="space-y-2">

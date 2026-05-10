@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Eye, MessageSquare, PenSquare, Search } from "lucide-react";
+import { Eye, Inbox, MessageSquare, PenSquare, Search } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { Badge } from "@/components/ui/badge";
@@ -95,9 +95,25 @@ export default async function BoardHome({
 
         <div className="divide-y rounded-md border bg-white">
           {posts.length === 0 && (
-            <p className="py-12 text-center text-zinc-500">
-              {q ? `"${q}" 검색 결과가 없습니다` : "게시글이 없습니다"}
-            </p>
+            <div className="flex min-h-[320px] flex-col items-center justify-center gap-3 px-6 py-16 text-center">
+              <Inbox className="h-12 w-12 text-zinc-300" strokeWidth={1.5} />
+              <p className="text-sm text-zinc-500">
+                {q
+                  ? `"${q}" 검색 결과가 없습니다`
+                  : categorySlug
+                  ? "이 카테고리에 게시글이 없습니다"
+                  : "아직 작성된 게시글이 없습니다"}
+              </p>
+              {!q && session?.user && (
+                <Link
+                  href="/posts/new"
+                  className={buttonVariants({ variant: "outline", size: "sm" })}
+                >
+                  <PenSquare className="mr-1 h-4 w-4" />
+                  첫 글 작성하기
+                </Link>
+              )}
+            </div>
           )}
           {posts.map((p) => (
             <article key={p.id} className="p-4 hover:bg-zinc-50">
