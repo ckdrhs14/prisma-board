@@ -125,13 +125,13 @@
 
 ---
 
-## Phase 9 — 운영 가능한 상태로 마감
+## Phase 9 — 운영 가능한 상태로 마감 ✅ (완료)
 
-- [ ] **9.1** `scripts/backup.ps1` / `restore.ps1` 작성 — DB 파일 복사 방식
-- [ ] **9.2** `README.md` 작성 — 클론 후 실행하는 절차 단계별로
-- [ ] **9.3** `.env.example` 제공
-- [ ] **9.4** `npm run build` 로 프로덕션 빌드 한 번 통과 확인
-- [ ] **9.5** 첫 커밋
+- [x] **9.1** `scripts/backup.ps1` / `scripts/restore.ps1` — `prisma/dev.db` 를 `backups/dev_<timestamp>.db` 로 복사 / 가장 최근 또는 지정 파일 복원. 백업 테스트 통과 (120KB 파일 복사 확인).
+- [x] **9.2** `README.md` — 첫 실행 절차, 시드 계정, 명령어 표, 폴더 구조, 학습한 것 정리
+- [x] **9.3** `.env.example` — `DATABASE_URL` + `AUTH_SECRET` 생성 명령 안내. `.gitignore` 에 `!.env.example` 명시 추가 (`.env*` 패턴이 example 까지 잡던 문제 수정)
+- [x] **9.4** 프로덕션 빌드 통과 — 18 라우트 + Proxy 미들웨어
+- [x] **9.5** 첫 커밋 — `eb46f0d` (95 entries)
 
 ---
 
